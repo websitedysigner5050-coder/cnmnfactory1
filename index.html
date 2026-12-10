@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cnmn factory | سينامون رول طازج، بوكسات، ومشروبات</title>
+  <meta name="description" content="اطلب أشهى سينامون رول من الفرن، بوكسات 4 و9 و20 قطعة، تشيز كيك، تيراميسو، ومشروبات ساخنة وباردة وماتشا من Cnmn factory. الأسعار شاملة الضريبة." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --emerald: #0b4f43;
+      --emerald-dark: #07382f;
+      --accent: #e06d2b;
+      --accent-dark: #c45819;
+      --cream: #fbf6ee;
+      --text: #13221f;
+      --muted: #526662;
+      --border: #dce6e3;
+      --radius: 18px;
+      --shadow: 0 14px 34px rgba(11, 79, 67, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    .top-notice {
+      background: var(--emerald-dark);
+      color: #f3f8f6;
+      text-align: center;
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      font-weight: 600;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 76px;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', 'Cairo', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--emerald);
+      letter-spacing: 0.3px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    nav a:hover { color: var(--accent); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-accent { background: var(--accent); color: #ffffff; }
+    .btn-accent:hover { background: var(--accent-dark); }
+
+    .btn-emerald { background: var(--emerald); color: #ffffff; }
+    .btn-emerald:hover { background: var(--emerald-dark); }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.22); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+      color: #ffffff;
+      padding: 48px 0 64px;
+    }
+
+    .hero-banner-wrap {
+      margin-bottom: 36px;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .hero-banner-wrap img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-block;
+      background: rgba(224, 109, 43, 0.22);
+      border: 1px solid rgba(255, 180, 130, 0.45);
+      color: #ffd8be;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.8vw, 3rem);
+      line-height: 1.22;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: #dcebe7;
+      font-size: 1.02rem;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .combos-box {
+      background: var(--cream);
+      color: var(--text);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid #efe3cf;
+    }
+
+    .combos-box h2 {
+      font-size: 1.25rem;
+      color: var(--emerald);
+      margin-bottom: 14px;
+    }
+
+    .combo-card {
+      background: #ffffff;
+      border: 1px solid #e6ddd0;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .combo-thumb {
+      width: 78px;
+      height: 78px;
+      border-radius: 12px;
+      object-fit: contain;
+      background: #fdfaf5;
+      border: 1px solid #efe6d8;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .combo-info { flex: 1; }
+
+    .combo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .combo-title { font-weight: 800; color: var(--emerald); font-size: 1rem; }
+    .price-tag {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .combo-desc { font-size: 0.86rem; color: var(--muted); line-height: 1.5; }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .sec-head { max-width: 720px; margin-bottom: 32px; }
+    .sec-kicker { color: var(--accent); font-weight: 800; font-size: 0.85rem; margin-bottom: 6px; }
+    .sec-head h2 { font-size: clamp(1.5rem, 2.7vw, 2.1rem); color: var(--emerald); margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(11, 79, 67, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .card-img-box {
+      width: 100%;
+      height: 200px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #f8fbfa 0%, #eef5f3 100%);
+      border: 1px solid #e3ece9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .card-img-box img {
+      max-height: 176px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .card-img-box.dark-bg {
+      background: #101817;
+      border-color: #1f2e2c;
+    }
+
+    .card h3 { font-size: 1.15rem; color: var(--emerald); margin-bottom: 4px; }
+    .card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 10px; }
+
+    .menu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.92rem;
+      gap: 10px;
+    }
+
+    .menu-row:last-child { border-bottom: none; }
+    .menu-price { font-weight: 800; color: var(--emerald); white-space: nowrap; }
+
+    .branches-box {
+      background: var(--cream);
+      border: 1px solid #e7dccb;
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .branches-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0 22px;
+    }
+
+    .branch-chip {
+      background: #ffffff;
+      border: 1px solid #d8cbb8;
+      color: var(--emerald);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    footer {
+      background: var(--emerald-dark);
+      color: #dcebe7;
+      padding: 36px 0 22px;
+    }
+
+    .foot-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.9rem;
+    }
+
+    .foot-copy {
+      padding-top: 14px;
+      font-size: 0.82rem;
+      color: #9ec0b7;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      nav { display: none; }
+      .combo-card { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-notice">
+    جميع الأسعار شاملة الضريبة • اطلب الآن عبر رقم التواصل: 01287966669
+  </div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="logo">Cnmn factory</a>
+      <nav>
+        <a href="#rolls">رولات الفرن</a>
+        <a href="#boxes">البوكسات</a>
+        <a href="#desserts">تشيز كيك وتيراميسو</a>
+        <a href="#drinks">المشروبات والإضافات</a>
+        <a href="#branches">الفروع</a>
+      </nav>
+      <a href="#order-cta" class="btn btn-accent" data-order-btn="header">اطلب الآن</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-banner-wrap">
+          <img src="images/hero-banner.jpg" alt="تشكيلة منتجات ومشروبات Cnmn factory" />
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <span class="pill">طازج من الفرن يوميًا</span>
+            <h1>سينامون رول غني بالنكهات من أول لقمة لآخر قطمة</h1>
+            <p>
+              استمتع برولات السينامون الكلاسيك، الكراميل والبيكان، الشوكولاتة، والفستق، مع بوكسات التوصيل للمشاركة، والتشيز كيك، والتيراميسو، ومشروبات القهوة والماتشا والموخيتو.
+            </p>
+            <div class="hero-actions">
+              <a href="#boxes" class="btn btn-accent" data-order-btn="hero-boxes">تصفح البوكسات</a>
+              <a href="#rolls" class="btn btn-outline-light" data-order-btn="hero-rolls">استكشف المنيو</a>
+            </div>
+            <p style="font-size: 0.85rem; color: #b7d4cd;">
+              فروعنا: الهرم • المعادي • 6 أكتوبر • الشيخ زايد • القاهرة الجديدة / التجمع الخامس • مصر الجديدة • الإسكندرية
+            </p>
+          </div>
+
+          <!-- Combos Highlight -->
+          <div class="combos-box">
+            <h2>عروض الكومبو المميزة</h2>
+
+            <div class="combo-card">
+              <img src="images/hot-coffee-cup.jpg" alt="Happiness Combo" class="combo-thumb" />
+              <div class="combo-info">
+                <div class="combo-top">
+                  <span class="combo-title">HAPPINESS COMBO</span>
+                  <span class="price-tag">160</span>
+                </div>
+                <p class="combo-desc">
+                  اختيارك من: Classic Roll / Chocolate Roll / Caramel Roll + مشروب ساخن (HOT DRINK).
+                </p>
+              </div>
+            </div>
+
+            <div class="combo-card" style="margin-bottom: 16px;">
+              <img src="images/iced-latte.jpg" alt="Saving Combo" class="combo-thumb" />
+              <div class="combo-info">
+                <div class="combo-top">
+                  <span class="combo-title">SAVING COMBO</span>
+                  <span class="price-tag">175</span>
+                </div>
+                <p class="combo-desc">
+                  اختيارك من: Classic Roll / Chocolate Roll / Caramel Roll + مشروب مثلج (ICED DRINK).
+                </p>
+              </div>
+            </div>
+
+            <a href="#order-cta" class="btn btn-emerald" style="width: 100%;" data-order-btn="combo-order">اطلب الكومبو الآن</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Classic & Mini Rolls -->
+    <section id="rolls">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">ROLLIN'N THE CNMN GOODNESS</div>
+          <h2>رولات وميني رول وبايتس من الفرن</h2>
+          <p>تشكيلة واسعة من النكهات الكلاسيكية والفاخرة لتناسب كل ذوق.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div>
+              <div class="card-img-box">
+                <img src="images/roll-caramel-pecan.jpg" alt="Classic From The Oven" />
+              </div>
+              <h3>CLASSIC FROM THE OVEN</h3>
+              <p>رولات بحجم أساسي بنكهات متنوعة</p>
+              <div class="menu-row"><span>Classic roll (كلاسيك)</span><span class="menu-price">110</span></div>
+              <div class="menu-row"><span>Chocolate roll / Cinnamon roll</span><span class="menu-price">120</span></div>
+              <div class="menu-row"><span>CNMN Caramel (كراميل)</span><span class="menu-price">120</span></div>
+              <div class="menu-row"><span>Oreo / Lotus / Strawberry / Blueberry</span><span class="menu-price">130</span></div>
+              <div class="menu-row"><span>Chocolate nuts / Caramel nuts</span><span class="menu-price">135</span></div>
+              <div class="menu-row"><span>Pecan caramel / Chocolate Pecan / Pistachio</span><span class="menu-price">160</span></div>
+            </div>
+            <a href="#order-cta" class="btn btn-emerald" data-order-btn="classic-roll">اطلب رول</a>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-img-box">
+                <img src="images/roll-chocolate.jpg" alt="Mini From The Oven" />
+              </div>
+              <h3>MINI FROM THE OVEN</h3>
+              <p>ميني رول مثالي للتحلية السريعة</p>
+              <div class="menu-row"><span>Mini Classic roll</span><span class="menu-price">65</span></div>
+              <div class="menu-row"><span>Mini Chocolate roll</span><span class="menu-price">70</span></div>
+              <div class="menu-row"><span>Mini OREO roll / Mini Lotus roll</span><span class="menu-price">75</span></div>
+              <div class="menu-row"><span>Mini Strawberry Or Blueberry roll</span><span class="menu-price">85</span></div>
+              <div class="menu-row"><span>Mini Caramel &amp; Nuts roll</span><span class="menu-price">90</span></div>
+              <div class="menu-row"><span>Mini Pecan Caramel roll</span><span class="menu-price">100</span></div>
+            </div>
+            <a href="#order-cta" class="btn btn-emerald" data-order-btn="mini-roll">اطلب ميني</a>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-img-box dark-bg">
+                <img src="images/bites-plate.jpg" alt="Bites Roll 5 PCS" />
+              </div>
+              <h3>BITES ROLL (5 PCS)</h3>
+              <p>قطع بايتس 5 قطع سهلة المشاركة</p>
+              <div class="menu-row"><span>Classic 5 Bites</span><span class="menu-price">80</span></div>
+              <div class="menu-row"><span>Chocos Bites</span><span class="menu-price">95</span></div>
+              <div class="menu-row"><span>Carmel &amp; Nuts Bites / Mix Nuts Bites</span><span class="menu-price">100</span></div>
+              <div class="menu-row"><span>Carmel &amp; Pecans / Mix Pecans Bites</span><span class="menu-price">110</span></div>
+            </div>
+            <a href="#order-cta" class="btn btn-emerald" data-order-btn="bites-roll">اطلب بايتس</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Boxes -->
+    <section id="boxes" style="background: #eaf1ef;">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">CNMN BOX TO GO</div>
+          <h2>بوكسات التجمعات والمناسبات (4، 9، و20 قطعة)</h2>
+          <p>اختر البوكس المناسب لجمعتك أو هديتك من تشكيلة الرول والميني والبايتس.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div>
+              <div class="card-img-box">
+                <img src="images/box-4pcs.jpg" alt="Box To Go 4 PCS" />
+              </div>
+              <h3>BOX TO GO — 4 PCS</h3>
+              <p>بوكس 4 قطع رول أو ميكس</p>
+              <div class="menu-row"><span>Classic Roll 4 PCS</span><span class="menu-price">420</span></div>
+              <div class="menu-row"><span>Mix Chocolate Roll 4 PCS</span><span class="menu-price">440</span></div>
+              <div class="menu-row"><span>Chocolate Roll / Cnmn chocolate</span><span class="menu-price">460</span></div>
+              <div class="menu-row"><span>Mix Caramel Nuts Roll 4 PCS</span><span class="menu-price">480</span></div>
+              <div class="menu-row"><span>Caramel Nuts Roll 4 PCS</span><span class="menu-price">520</span></div>
+              <div class="menu-row"><span>Mix Caramel Pecan / Caramel Pecan 4 PCS</span><span class="menu-price">540 / 620</span></div>
+            </div>
+            <a href="#order-cta" class="btn btn-accent" data-order-btn="box-4">اطلب بوكس 4 قطع</a>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-img-box">
+                <img src="images/roll-caramel.jpg" alt="Box To Go 9 PCS Mini" />
+              </div>
+              <h3>BOX TO GO — 9 PCS (MINI)</h3>
+              <p>بوكس ميني 9 قطع متنوعة</p>
+              <div class="menu-row"><span>Mini Classic roll 9 PCS</span><span class="menu-price">500</span></div>
+              <div class="menu-row"><span>Mini Chocolate Roll 9 PCS</span><span class="menu-price">550</span></div>
+              <div class="menu-row"><span>Mini mix nuts 9 PCS</span><span class="menu-price">600</span></div>
+              <div class="menu-row"><span>Mini Caramel Nuts roll 9 PCS</span><span class="menu-price">650</span></div>
+              <div class="menu-row"><span>Mini Mix Pecan roll</span><span class="menu-price">700</span></div>
+              <div class="menu-row"><span>Mini Pecan roll 9 PCS</span><span class="menu-price">750</span></div>
+            </div>
+            <a href="#order-cta" class="btn btn-accent" data-order-btn="box-9">اطلب بوكس 9 قطع</a>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-img-box dark-bg">
+                <img src="images/bites-plate.jpg" alt="Box To Go 20 PCS Bites" />
+              </div>
+              <h3>BOX TO GO — 20 PCS (BITES)</h3>
+              <p>بوكس بايتس 20 قطعة للجمعات</p>
+              <div class="menu-row"><span>Classic Bites 20 PCS</span><span class="menu-price">300</span></div>
+              <div class="menu-row"><span>Chocolate Bites 20 PCS</span><span class="menu-price">350</span></div>
+              <div class="menu-row"><span>Caramel Nuts / Mix Bites 20 PCS</span><span class="menu-price">375</span></div>
+              <div class="menu-row"><span>Mix Pecan Bites 20 PCS</span><span class="menu-price">400</span></div>
+              <div class="menu-row"><span>Caramel Pecan Bites 20 PCS</span><span class="menu-price">430</span></div>
+            </div>
+            <a href="#order-cta" class="btn btn-accent" data-order-btn="box-20">اطلب بوكس 20 قطعة</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cheesecake & Tiramisu -->
+    <section id="desserts">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">CHEESE CAKE &amp; TIRAMISU</div>
+          <h2>تشيز كيك، تيراميسو، وأكواب السينامون</h2>
+          <p>أصناف إضافية للتحلية بجانب القهوة والمشروبات.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div>
+              <div class="card-img-box dark-bg">
+                <img src="images/cheesecake-assorted.jpg" alt="Cheese Cake" />
+              </div>
+              <h3>CHEESE CAKE</h3>
+              <div class="menu-row"><span>Classic cheese cake</span><span class="menu-price">100</span></div>
+              <div class="menu-row"><span>Lotus / Pistachio / Mix berries / Carmel</span><span class="menu-price">120</span></div>
+            </div>
+            <a href="#order-cta" class="btn btn-emerald" data-order-btn="cheesecake">اطلب تشيز كيك</a>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-img-box dark-bg">
+                <img src="images/tiramisu-trio.jpg" alt="Tiramisu" />
+              </div>
+              <h3>TIRAMISU</h3>
+              <div class="menu-row"><span>TIRAMISU</span><span class="menu-price">125</span></div>
+              <div class="menu-row"><span>TIRAMISU Pistachio</span><span class="menu-price">140</span></div>
+              <div class="menu-row"><span>TIRAMISU Lotus</span><span class="menu-price">140</span></div>
+            </div>
+            <a href="#order-cta" class="btn btn-emerald" data-order-btn="tiramisu">اطلب تيراميسو</a>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-img-box">
+                <img src="images/roll-caramel.jpg" alt="CNMN Cup" />
+              </div>
+              <h3>CNMN CUP</h3>
+              <div class="menu-row"><span>cnmn cup classic</span><span class="menu-price">70</span></div>
+              <div class="menu-row"><span>cnmn cup chocolate</span><span class="menu-price">75</span></div>
+              <div class="menu-row"><span>cnmn cup caramel</span><span class="menu-price">75</span></div>
+            </div>
+            <a href="#order-cta" class="btn btn-emerald" data-order-btn="cnmn-cup">اطلب كوب سينامون</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Drinks & Extras -->
+    <section id="drinks" style="background: #eaf1ef;">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">DRINKS &amp; EXTRA</div>
+          <h2>المشروبات الساخنة والباردة والماتشا والموخيتو والإضافات</h2>
+          <p>اختر مشروبك المفضل وأضف نكهاتك المفضلة حسب رغبتك.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div>
+              <div class="card-img-box">
+                <img src="images/hot-coffee-cup.jpg" alt="Hot Specialty Drinks" />
+              </div>
+              <h3>HOT DRINKS (S / M)</h3>
+              <div class="menu-row"><span>Espresso</span><span class="menu-price">65 / 70</span></div>
+              <div class="menu-row"><span>Americano / French Coffee</span><span class="menu-price">70 / 75–80</span></div>
+              <div class="menu-row"><span>Cappuccino / Latte / Hot Choc</span><span class="menu-price">80 / 90</span></div>
+              <div class="menu-row"><span>Mocha / Caramel Latte</span><span class="menu-price">85 / 95</span></div>
+              <div class="menu-row"><span>Spanish Latte</span><span class="menu-price">90 / 100</span></div>
+              <div class="menu-row"><span>Turkish Coffee / Tea / Milk Tea</span><span class="menu-price">45–65</span></div>
+            </div>
+            <a href="#order-cta" class="btn btn-emerald" data-order-btn="hot-drinks">اطلب مشروب ساخن</a>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-img-box dark-bg">
+                <img src="images/iced-mojito.jpg" alt="Iced & Mojito Drinks" />
+              </div>
+              <h3>ICED &amp; MOJITO DRINKS</h3>
+              <div class="menu-row"><span>Iced Americano</span><span class="menu-price">90</span></div>
+              <div class="menu-row"><span>Iced Choc / Vanilla / Caramel / Latte</span><span class="menu-price">105</span></div>
+              <div class="menu-row"><span>Iced Vanilla / Caramel Latte / Mocha</span><span class="menu-price">110</span></div>
+              <div class="menu-row"><span>Iced Frappe / Spanish Latte</span><span class="menu-price">125</span></div>
+              <div class="menu-row"><span>Mojito (Mint / Peach / Blue)</span><span class="menu-price">125</span></div>
+            </div>
+            <a href="#order-cta" class="btn btn-emerald" data-order-btn="iced-drinks">اطلب مشروب بارد</a>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-img-box dark-bg">
+                <img src="images/iced-matcha.jpg" alt="Matcha Drinks" />
+              </div>
+              <h3>MATCHA DRINKS</h3>
+              <div class="menu-row"><span>Classic Matcha</span><span class="menu-price">125</span></div>
+              <div class="menu-row"><span>Blueberry Matcha</span><span class="menu-price">140</span></div>
+              <div class="menu-row"><span>Strawberry Matcha</span><span class="menu-price">140</span></div>
+            </div>
+            <a href="#order-cta" class="btn btn-emerald" data-order-btn="matcha-drinks">اطلب ماتشا</a>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 22px;">
+          <h3>EXTRA &amp; WATER / SOFT DRINKS</h3>
+          <div class="grid-2" style="gap: 12px 28px;">
+            <div>
+              <div class="menu-row"><span>Extra Frosting</span><span class="menu-price">35</span></div>
+              <div class="menu-row"><span>Extra Sauce Chocolate / Caramel / Strawberry / Blueberry</span><span class="menu-price">40</span></div>
+              <div class="menu-row"><span>Extra Lotus &amp; Extra Oreo</span><span class="menu-price">45</span></div>
+            </div>
+            <div>
+              <div class="menu-row"><span>Extra Nuts</span><span class="menu-price">50</span></div>
+              <div class="menu-row"><span>Extra Pecan / Extra Pistachio</span><span class="menu-price">60</span></div>
+              <div class="menu-row"><span>Water (15) / Soft Drinks (35)</span><span class="menu-price">15 / 35</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Branches & Order CTA -->
+    <section id="branches">
+      <div class="container">
+        <div class="branches-box" id="order-cta">
+          <div class="sec-kicker">LOCATION &amp; ORDER</div>
+          <h2>فروع Cnmn factory وطلبات التوصيل</h2>
+          <p>متواجدون في عدة مناطق لخدمتك أينما كنت:</p>
+
+          <div class="branches-list">
+            <span class="branch-chip">الهرم (Haram)</span>
+            <span class="branch-chip">المعادي (Maadi)</span>
+            <span class="branch-chip">6 أكتوبر (6th of October)</span>
+            <span class="branch-chip">الشيخ زايد (El Shiekh Zayed)</span>
+            <span class="branch-chip">القاهرة الجديدة / التجمع الخامس (New Cairo - Fifth Settlement)</span>
+            <span class="branch-chip">مصر الجديدة (Masr Elgedida)</span>
+            <span class="branch-chip">الإسكندرية (Alexandria)</span>
+          </div>
+
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="tel:01287966669" class="btn btn-accent" data-order-btn="call-now">اتصال: 01287966669</a>
+            <a href="https://wa.me/201287966669" target="_blank" rel="noopener" class="btn btn-emerald" data-order-btn="whatsapp-order">اطلب عبر واتساب</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="foot-flex">
+        <div class="logo" style="color: #ffffff;">Cnmn factory</div>
+        <div>هاتف الطلبات: <strong>01287966669</strong></div>
+      </div>
+      <div class="foot-copy">
+        <span>© 2026 Cnmn factory. جميع الحقوق محفوظة.</span>
+        <span>الأسعار شاملة الضريبة</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
